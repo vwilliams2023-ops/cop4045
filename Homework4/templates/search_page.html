@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Comments</title>
+    <style>
+        .posts {
+            border-spacing: 2px 12px;
+            width: 100%;
+        }
+        .posts td {
+            vertical-align: top;
+        }
+        .post-meta {
+            min-width: 120px;
+        }
+        .hashtags {
+            color: #2857a4;
+        }
+        .current-user {
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    {% if search_text %}
+        <h1>Search Results for "{{ search_text }}":</h1>
+    {% elif search_author %}
+        <h1>Search Results for author "{{ search_author }}":</h1>
+    {% else %}
+        <h1>Search Results</h1>
+    {% endif %}
+
+    {% include "_post_list.html" %}
+    {% include "_search_form.html" %}
+
+    <p>Back to the <a href="{{ url_for('comment_page') }}">main page</a>.</p>
+    <p class="current-user">Your name: {{ user_name or "not set" }}</p>
+</body>
+</html>

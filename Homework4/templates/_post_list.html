@@ -1,0 +1,26 @@
+<table class="posts">
+    <tbody>
+        {% for entry in comments %}
+            <tr>
+                <td class="post-meta">
+                    <strong>{{ entry["author"] }}</strong><br>
+                    {{ format_timestamp(entry["created_at"]) }}
+                </td>
+                <td>
+                    {{ entry["comment"] }}<br>
+                    <span class="hashtags">
+                        {% for tag in decode_hashtags(entry["hashtags"]) %}
+                            #{{ tag }}{% if not loop.last %},{% endif %}
+                        {% else %}
+                            &nbsp;
+                        {% endfor %}
+                    </span>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="2">No comments found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

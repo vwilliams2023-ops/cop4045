@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Board</title>
+    <style>
+        .comment-form label {
+            display: inline-block;
+            min-width: 65px;
+        }
+        .comment-form textarea {
+            height: 85px;
+            width: 360px;
+        }
+        .messages {
+            color: #a00000;
+        }
+        .posts {
+            border-spacing: 2px 12px;
+            width: 100%;
+        }
+        .posts td {
+            vertical-align: top;
+        }
+        .post-meta {
+            min-width: 120px;
+        }
+        .hashtags {
+            color: #2857a4;
+        }
+        .current-user {
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello{% if user_name %} {{ user_name }}{% endif %}!</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <p>Drop here a comment about the situation:</p>
+    <form class="comment-form" method="post">
+        <input type="hidden" name="action" value="add_comment">
+        <label for="name">User Name:</label>
+        <input id="name" name="name" maxlength="80" value="{{ user_name or '' }}" required><br>
+        <label for="hashtags">Hashtags:</label>
+        <input id="hashtags" name="hashtags" placeholder="#NBA,#Heat" maxlength="500"><br>
+        <label for="comment">Comment:</label>
+        <textarea id="comment" name="comment" maxlength="5000" placeholder="Enter comment here..." required></textarea><br>
+        <button type="submit">Send Comment</button>
+    </form>
+
+    {% include "_search_form.html" %}
+
+    <h2>Recent Posts</h2>
+    {% include "_post_list.html" %}
+
+    <p class="current-user">
+        Your name: {{ user_name or "not set" }}
+    </p>
+</body>
+</html>
